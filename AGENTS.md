@@ -13,7 +13,7 @@ the GUI counterpart of `kubectl-gpugo` and shares its attribution rules, so both
 show the same numbers.
 
 - **Language**: TypeScript 7.x
-- **Runtime**: Node.js >= 24.0.0, Freelens >= 2.0.0 (extension API v2)
+- **Runtime**: Node.js >= 24.0.0, Freelens >= 2.1.0 (extension API v2)
 - **Package manager**: pnpm 12.x (locked)
 - **License**: MIT
 - **npm package**: `@freelensapp/gpu-extension`
