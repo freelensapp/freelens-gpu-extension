@@ -46,8 +46,9 @@ are blacked out.
 
 ## Requirements
 
-- **Freelens >= 2.0.0.** The extension targets the Freelens v2 extension
-  API, from 1.0.0 on. Freelens 1.x users stay on 0.9.x.
+- **Freelens >= 2.1.0.** The extension targets the Freelens v2 extension
+  API, from 1.0.0 on. Freelens 2.0 users stay on 1.1.0, and Freelens 1.x
+  users on 0.9.x.
 - **An exporter the extension recognises**, running in the cluster:
   - **dcgm-exporter**: image contains `dcgm-exporter`, or `/metrics` emits
     `DCGM_FI_DEV_*`. Per-pod attribution needs `--kubernetes` (the GPU
