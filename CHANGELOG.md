@@ -86,7 +86,7 @@
 ## 0.7.0
 
 - **Inference** view: vLLM servers next to their GPUs — model, KV cache, running / waiting requests, generated tokens/s,
-  recent time to first token, prefix-cache hit rate, new preemptions and errors, and a status (*saturated* when the KV
+  recent time to first token, prefix-cache hit rate, new preemptions and errors, and a status (_saturated_ when the KV
   cache is ≥ 90% with a queue). Found among Running pods that request a GPU or look like an inference server, by the
   content of their `/metrics`; works without any GPU exporter. Supports vLLM V1 (`kv_cache_usage_perc`) and earlier
   (`gpu_cache_usage_perc`); servers still loading their model are picked up once ready. Idle & waste marks vLLM pods
@@ -101,7 +101,7 @@
 ## 0.6.0
 
 - **Open from any table**: pod, node and namespace names in every GPU view open Freelens' own details panel.
-- **Copy snapshot**: *Copy JSON* / *Copy Markdown* on every page — the whole cluster's GPU state (health issues and
+- **Copy snapshot**: _Copy JSON_ / _Copy Markdown_ on every page — the whole cluster's GPU state (health issues and
   waiting pods first, then allocation, namespaces, pods, exporters) for Slack / Jira during an incident.
 - **Pinned targets** (Exporters page, per cluster): `namespace/pod-prefix:port` for exporter pods discovery misses
   (matched by name prefix, so DaemonSet restarts keep working) and `namespace/svc/name:port` for a Prometheus.
@@ -110,7 +110,7 @@
   operators and exporters skipped) or pinned — with Prometheus' label rewriting undone (`exported_*`, series stamped
   with the exporter pod, HA duplicates) and the service-discovery node label trusted over DCGM's `Hostname`. Verified
   against a live kube-prometheus-style setup: identical devices, pods and namespaces to a direct scrape.
-- **Node health**: Allocation *Health* column and a Node drawer badge — the node's worst device, red whenever the
+- **Node health**: Allocation _Health_ column and a Node drawer badge — the node's worst device, red whenever the
   device plugin withdrew GPUs even with no health gauges, and "OK (1 of 48 report)" to show coverage.
 - Configurable colour thresholds were considered and left out (no user demand found).
 
@@ -119,17 +119,17 @@
 Four new capabilities, chosen from what Kubernetes GPU users ask for most (dcgm-exporter / device-plugin / GPU Operator
 issues, Lens and k9s issues, KubeCon talks). 0.4.0 was never published; its features ship here.
 
-- **Pending** view: pods waiting for a GPU, with the scheduler's message and a *Why* for requests that can never be
+- **Pending** view: pods waiting for a GPU, with the scheduler's message and a _Why_ for requests that can never be
   scheduled as written (a resource no node offers, `nvidia.com/gpu` on a MIG-partitioned cluster → request a slice,
   more devices than any single node has).
 - **Namespaces** view: per namespace, devices requested (per resource), devices in use, mean GPU %, VRAM held, VRAM held
   idle, pods waiting and power ("whose GPUs are these, and are they using them?").
-- **Honest utilisation**: GPUs view gains *SM active*, *Tensor* and *Mem BW* from `DCGM_FI_PROF_*` (with a notice when
+- **Honest utilisation**: GPUs view gains _SM active_, _Tensor_ and _Mem BW_ from `DCGM_FI_PROF_*` (with a notice when
   dcgm-exporter runs without them: "GPU %" is kernel time only). Pods view badges rows whose numbers are device-level:
   `shared ×N` when several pods sit on one device, `time-sliced` on nodes with `nvidia.com/gpu.replicas` > 1.
-- **GPU health**: GPUs view *Health* from `XID_ERRORS`, `ECC_DBE_VOL_TOTAL`, `ROW_REMAP_FAILURE` (bad) and
+- **GPU health**: GPUs view _Health_ from `XID_ERRORS`, `ECC_DBE_VOL_TOTAL`, `ROW_REMAP_FAILURE` (bad) and
   `UNCORRECTABLE_REMAPPED_ROWS` (warn); "not exported" when a device reports none of them (MIG slices never do) instead
-  of a reassuring OK. Allocation gains *Unhealthy* (capacity − allocatable) and *MIG free* (free slices per profile);
+  of a reassuring OK. Allocation gains _Unhealthy_ (capacity − allocatable) and _MIG free_ (free slices per profile);
   the Node drawer lists devices with issues.
 - Pending and Namespaces work from the pod list alone, so they still show data on a cluster whose GPU exporter is
   missing or failing. Requested / MIG free count pods already bound to a node but still starting, as the scheduler does.

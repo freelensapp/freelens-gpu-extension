@@ -3,12 +3,12 @@
 Everything runs in the **Renderer** (the cluster frame). There is no Main-process engine and no IPC: the data source
 is the kube-apiserver itself, reached through Freelens' proxy, so the renderer can do the whole job.
 
-| Layer | Location | Role |
-| --- | --- | --- |
-| Entry | `src/renderer/index.tsx` | Registers the GPU sidebar group, five cluster pages, and Pod/Node detail items. |
-| Data | `src/renderer/gpu/` | `scraper.ts` (discovery + pod-proxy fetch), `prom.ts` (Prometheus text parser), `aggregate.ts` (attribution rules), `lookback.ts` (history from a query API: range queries, per-pod peaks and idle time), `store.ts` (MobX store, polling, history, derived views), `types.ts`. |
-| UI | `src/renderer/components/`, `src/renderer/pages/` | `DataGrid` (sortable/resizable CSS grid), `PageShell` (title, version, status, refresh, scrolling body), one page per view, drawer sections. |
-| Main | `src/main/index.ts` | Empty `Main.LensExtension`; present because Freelens loads both entry points. |
+| Layer | Location                                          | Role                                                                                                                                                                                                                                                                            |
+| ----- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entry | `src/renderer/index.tsx`                          | Registers the GPU sidebar group, five cluster pages, and Pod/Node detail items.                                                                                                                                                                                                 |
+| Data  | `src/renderer/gpu/`                               | `scraper.ts` (discovery + pod-proxy fetch), `prom.ts` (Prometheus text parser), `aggregate.ts` (attribution rules), `lookback.ts` (history from a query API: range queries, per-pod peaks and idle time), `store.ts` (MobX store, polling, history, derived views), `types.ts`. |
+| UI    | `src/renderer/components/`, `src/renderer/pages/` | `DataGrid` (sortable/resizable CSS grid), `PageShell` (title, version, status, refresh, scrolling body), one page per view, drawer sections.                                                                                                                                    |
+| Main  | `src/main/index.ts`                               | Empty `Main.LensExtension`; present because Freelens loads both entry points.                                                                                                                                                                                                   |
 
 ## Data path
 

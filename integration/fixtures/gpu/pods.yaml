@@ -14,26 +14,26 @@ spec:
     kubernetes.io/hostname: __WHOLE_NODE__
   terminationGracePeriodSeconds: 1
   containers:
-    - name: nvidia-dcgm-exporter
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - httpd
-        - -f
-        - -p
-        - "9400"
-        - -h
-        - /www
-      ports:
-        - name: metrics
-          containerPort: 9400
-      volumeMounts:
-        - name: www
-          mountPath: /www
-  volumes:
+  - name: nvidia-dcgm-exporter
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - httpd
+    - -f
+    - -p
+    - "9400"
+    - -h
+    - /www
+    ports:
+    - name: metrics
+      containerPort: 9400
+    volumeMounts:
     - name: www
-      configMap:
-        name: dcgm-whole
+      mountPath: /www
+  volumes:
+  - name: www
+    configMap:
+      name: dcgm-whole
 ---
 apiVersion: v1
 kind: Pod
@@ -46,29 +46,29 @@ spec:
   nodeSelector:
     kubernetes.io/hostname: __MIG_NODE__
   tolerations:
-    - operator: Exists
+  - operator: Exists
   terminationGracePeriodSeconds: 1
   containers:
-    - name: nvidia-dcgm-exporter
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - httpd
-        - -f
-        - -p
-        - "9400"
-        - -h
-        - /www
-      ports:
-        - name: metrics
-          containerPort: 9400
-      volumeMounts:
-        - name: www
-          mountPath: /www
-  volumes:
+  - name: nvidia-dcgm-exporter
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - httpd
+    - -f
+    - -p
+    - "9400"
+    - -h
+    - /www
+    ports:
+    - name: metrics
+      containerPort: 9400
+    volumeMounts:
     - name: www
-      configMap:
-        name: dcgm-mig
+      mountPath: /www
+  volumes:
+  - name: www
+    configMap:
+      name: dcgm-mig
 ---
 # Serves the vLLM metrics fixture on port 8000 for the Inference view.
 apiVersion: v1
@@ -83,29 +83,29 @@ spec:
     kubernetes.io/hostname: __WHOLE_NODE__
   terminationGracePeriodSeconds: 1
   containers:
-    - name: vllm
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - httpd
-        - -f
-        - -p
-        - "8000"
-        - -h
-        - /www
-      ports:
-        - name: http
-          containerPort: 8000
-      resources:
-        limits:
-          nvidia.com/gpu: "2"
-      volumeMounts:
-        - name: www
-          mountPath: /www
-  volumes:
+  - name: vllm
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - httpd
+    - -f
+    - -p
+    - "8000"
+    - -h
+    - /www
+    ports:
+    - name: http
+      containerPort: 8000
+    resources:
+      limits:
+        nvidia.com/gpu: "2"
+    volumeMounts:
     - name: www
-      configMap:
-        name: vllm-metrics
+      mountPath: /www
+  volumes:
+  - name: www
+    configMap:
+      name: vllm-metrics
 ---
 apiVersion: v1
 kind: Pod
@@ -119,15 +119,15 @@ spec:
     kubernetes.io/hostname: __WHOLE_NODE__
   terminationGracePeriodSeconds: 1
   containers:
-    - name: tei
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - sleep
-        - infinity
-      resources:
-        limits:
-          nvidia.com/gpu: "1"
+  - name: tei
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - sleep
+    - infinity
+    resources:
+      limits:
+        nvidia.com/gpu: "1"
 ---
 apiVersion: v1
 kind: Pod
@@ -138,18 +138,18 @@ spec:
   nodeSelector:
     kubernetes.io/hostname: __MIG_NODE__
   tolerations:
-    - operator: Exists
+  - operator: Exists
   terminationGracePeriodSeconds: 1
   containers:
-    - name: worker
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - sleep
-        - infinity
-      resources:
-        limits:
-          nvidia.com/mig-1g.10gb: "1"
+  - name: worker
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - sleep
+    - infinity
+    resources:
+      limits:
+        nvidia.com/mig-1g.10gb: "1"
 ---
 apiVersion: v1
 kind: Pod
@@ -160,18 +160,18 @@ spec:
   nodeSelector:
     kubernetes.io/hostname: __MIG_NODE__
   tolerations:
-    - operator: Exists
+  - operator: Exists
   terminationGracePeriodSeconds: 1
   containers:
-    - name: worker
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - sleep
-        - infinity
-      resources:
-        limits:
-          nvidia.com/mig-1g.10gb: "1"
+  - name: worker
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - sleep
+    - infinity
+    resources:
+      limits:
+        nvidia.com/mig-1g.10gb: "1"
 ---
 apiVersion: v1
 kind: Pod
@@ -182,18 +182,18 @@ spec:
   nodeSelector:
     kubernetes.io/hostname: __MIG_NODE__
   tolerations:
-    - operator: Exists
+  - operator: Exists
   terminationGracePeriodSeconds: 1
   containers:
-    - name: worker
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - sleep
-        - infinity
-      resources:
-        limits:
-          nvidia.com/mig-1g.10gb: "1"
+  - name: worker
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - sleep
+    - infinity
+    resources:
+      limits:
+        nvidia.com/mig-1g.10gb: "1"
 ---
 apiVersion: v1
 kind: Pod
@@ -204,18 +204,18 @@ spec:
   nodeSelector:
     kubernetes.io/hostname: __MIG_NODE__
   tolerations:
-    - operator: Exists
+  - operator: Exists
   terminationGracePeriodSeconds: 1
   containers:
-    - name: vllm
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - sleep
-        - infinity
-      resources:
-        limits:
-          nvidia.com/mig-3g.40gb: "1"
+  - name: vllm
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - sleep
+    - infinity
+    resources:
+      limits:
+        nvidia.com/mig-3g.40gb: "1"
 ---
 # Asks for more whole GPUs than any node has: can never be scheduled.
 apiVersion: v1
@@ -226,15 +226,15 @@ metadata:
 spec:
   terminationGracePeriodSeconds: 1
   containers:
-    - name: trainer
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - sleep
-        - infinity
-      resources:
-        limits:
-          nvidia.com/gpu: "16"
+  - name: trainer
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - sleep
+    - infinity
+    resources:
+      limits:
+        nvidia.com/gpu: "16"
 ---
 # Asks for a MIG profile no node offers: can never be scheduled.
 apiVersion: v1
@@ -245,12 +245,12 @@ metadata:
 spec:
   terminationGracePeriodSeconds: 1
   containers:
-    - name: notebook
-      image: __BUSYBOX__
-      imagePullPolicy: IfNotPresent
-      command:
-        - sleep
-        - infinity
-      resources:
-        limits:
-          nvidia.com/mig-2g.20gb: "1"
+  - name: notebook
+    image: __BUSYBOX__
+    imagePullPolicy: IfNotPresent
+    command:
+    - sleep
+    - infinity
+    resources:
+      limits:
+        nvidia.com/mig-2g.20gb: "1"
