@@ -105,7 +105,7 @@ jobs:
         with:
           github_token: ${{ secrets.GH_TOKEN }}
           default_author: github_actions
-          message: Automated biome migrate [skip ci]
+          message: Automated biome migrate
           new_branch: automated/biome-migrate
           fetch: false
           push: origin automated/biome-migrate --set-upstream --force
@@ -116,13 +116,13 @@ jobs:
           if [[ $(gh pr view automated/biome-migrate --json state --jq .state || true) != "OPEN" ]]; then
             gh pr create \
               --head automated/biome-migrate \
-              --title "Automated biome migrate [skip ci]" \
+              --title "Automated biome migrate" \
               --body-file .github/pr_body.log \
               --label automated \
               --label trunk
           else
             gh pr edit automated/biome-migrate \
-              --title "Automated biome migrate [skip ci]" \
+              --title "Automated biome migrate" \
               --body-file .github/pr_body.log
           fi
         env:
